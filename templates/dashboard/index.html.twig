@@ -1,20 +1,11 @@
-{% extends 'base.html.twig' %}
+<h1>Dashboard</h1>
 
-{% block title %}Hello DashboardController!{% endblock %}
+{% if is_granted('ROLE_ADMIN') %}
+    <p>You are logged in as Admin. You have full access.</p>
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+{% elseif is_granted('ROLE_USER') %}
+    <p>You are logged in as Regular User. Limited access granted.</p>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/WebProgStudio/SymfonySecurity/protected_route_demo/src/Controller/DashboardController.php</code></li>
-        <li>Your template at <code>C:/WebProgStudio/SymfonySecurity/protected_route_demo/templates/dashboard/index.html.twig</code></li>
-    </ul>
-</div>
-{% endblock %}
+{% else %}
+    <p>You are logged in with an unknown role.</p>
+{% endif %}
